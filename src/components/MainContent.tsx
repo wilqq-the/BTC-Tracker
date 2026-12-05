@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { RefreshCwIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatTransactionDate } from '@/lib/transaction-date';
 
 interface Transaction {
   id: number;
@@ -167,15 +168,10 @@ export default function MainContent() {
                             {/* Date */}
                             <div className="text-sm">
                               <div className="font-medium">
-                                {new Date(transaction.transaction_date).toLocaleDateString('en-US', { 
-                                  month: 'short', 
-                                  day: 'numeric' 
-                                })}
+                                {formatTransactionDate(transaction.transaction_date, { month: 'short', day: 'numeric' })}
                               </div>
                               <div className="text-muted-foreground text-xs">
-                                {new Date(transaction.transaction_date).toLocaleDateString('en-US', { 
-                                  year: 'numeric' 
-                                })}
+                                {formatTransactionDate(transaction.transaction_date, { year: 'numeric' })}
                               </div>
                             </div>
 
@@ -243,7 +239,7 @@ export default function MainContent() {
                                 {transaction.type}
                               </Badge>
                               <div className="text-xs text-muted-foreground mt-1">
-                                {new Date(transaction.transaction_date).toLocaleDateString()}
+                                {formatTransactionDate(transaction.transaction_date, {}, undefined)}
                               </div>
                             </div>
                             <div className="text-right">
