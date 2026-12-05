@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import MilestonesWidget from '@/components/widgets/MilestonesWidget';
 import { useBtcUnit } from '@/hooks/use-btc-unit';
+import { formatTransactionDate } from '@/lib/transaction-date';
 
 interface MonthBreakdown {
   month: string;        // YYYY-MM
@@ -173,7 +174,7 @@ export default function AnalyticsPage() {
       const csvHeader = 'Date Sold,BTC Amount Sold,Sale Price per BTC,Sale Proceeds,Cost Basis per BTC,Total Cost Basis,Capital Gain/Loss,Currency,Notes\n';
       
       const csvRows = sellTransactions.map(tx => {
-        const date = new Date(tx.transaction_date).toLocaleDateString('en-US');
+        const date = formatTransactionDate(tx.transaction_date);
         const btcAmount = tx.btc_amount.toFixed(8);
         const salePrice = (tx.main_currency_price_per_btc || tx.original_price_per_btc).toFixed(2);
         const saleProceeds = (tx.main_currency_total_amount || tx.original_total_amount).toFixed(2);

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import AddTransactionModal from '@/components/AddTransactionModal';
 import { formatCurrency } from '@/lib/theme';
 import { cn } from '@/lib/utils';
+import { formatTransactionDate } from '@/lib/transaction-date';
 import { toast } from '@/hooks/use-toast';
 import { confirm } from '@/components/ui/confirm-dialog';
 import { emitTransactionsChanged, onTransactionsChanged } from '@/lib/app-events';
@@ -159,7 +160,7 @@ const signedMoney = (n: number, currency: string) => `${sign(n)}${formatCurrency
 const signedPercent = (n: number) => `${sign(n)}${Math.abs(n).toFixed(2)}%`;
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 const formatDate = (d: string) =>
-  new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  formatTransactionDate(d, { month: 'short', day: 'numeric', year: 'numeric' });
 
 const isExternalTransfer = (t: BitcoinTransaction) =>
   t.type === 'TRANSFER' && (t.transfer_type === 'TRANSFER_IN' || t.transfer_type === 'TRANSFER_OUT');

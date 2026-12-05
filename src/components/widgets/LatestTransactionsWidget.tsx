@@ -10,6 +10,7 @@ import { onTransactionsChanged } from '@/lib/app-events';
 import Link from 'next/link';
 import { useBtcUnit } from '@/hooks/use-btc-unit';
 import { emitHighlightTransaction, transactionDay } from '@/lib/app-events';
+import { formatTransactionDate } from '@/lib/transaction-date';
 
 interface Transaction {
   id: number;
@@ -135,7 +136,7 @@ export default function LatestTransactionsWidget({ id, onRefresh }: WidgetProps)
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[15px] font-bold tabular-nums">{formatBtc(transaction.btc_amount)}</div>
                   <div className="truncate text-[13px] text-muted-foreground">
-                    {new Date(transaction.transaction_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                    {formatTransactionDate(transaction.transaction_date, { month: 'short', day: 'numeric', year: 'numeric' })}
                     {', at '}{formatCurrency(pricePerBtc * exchangeRate, secondaryCurrency)}
                   </div>
                 </div>
